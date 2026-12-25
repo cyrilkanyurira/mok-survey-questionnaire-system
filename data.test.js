@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {seed,tally,removeSampleData} from './data.js';
+test('new installations have no sample tasks or responses',()=>assert.deepEqual(seed(),{tasks:[],responses:[]}));
+test('tally counts categories and statuses',()=>assert.deepEqual(tally([{type:'Customer',status:'Verified'},{type:'Employee',status:'Pending'}]),{total:2,customer:1,employee:1,verified:1,pending:1}));
+test('removes sample accounts and preserves real responses',()=>{const d=removeSampleData({accounts:[{name:'Tendai Moyo',email:'tendai.moyo@kariba.local'},{name:'Real Officer',email:'real@example.com'}],tasks:[{id:'t0',name:'Tendai Moyo',area:'Kariba Heights'}],responses:[{id:'r0',task:'t0',answer:'Service feedback'},{id:'real',task:'t0',answer:'Actual response'}]});assert.equal(d.accounts.length,1);assert.equal(d.responses.length,1);assert.equal(d.tasks[0].name,'Unassigned')});

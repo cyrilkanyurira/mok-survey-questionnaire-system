@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {quarterIndex,quarterLabel,quarterRows,ratingSummary} from './ratings.js';
+test('quarter comparison handles year boundaries',()=>{const q=quarterIndex(new Date(2026,0,15));assert.equal(quarterLabel(q),'Q1 2026');assert.equal(quarterLabel(q-1),'Q4 2025');assert.equal(quarterIndex('invalid'),null)});
+test('rating summaries exclude unanswered values',()=>{const rows=[{type:'Customer',answers:{Water:'Good'}},{type:'Customer',answers:{Water:'Very Good'}},{type:'Customer',answers:{}}];const r=ratingSummary(rows,['Water'],['Very Poor','Poor','Average','Good','Very Good'],'Customer')[0];assert.equal(r.total,2);assert.equal(r.average,4.5);assert.equal(quarterRows(rows,0,'Employee').length,0)});
