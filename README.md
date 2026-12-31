@@ -34,3 +34,12 @@ Set `SURVEY_PASSWORD` for the prototype's shared login password. Apply both vari
 For local testing, put the same survey-specific variables in an ignored `.env.local` file. Without DATABASE_URL, local development uses `.survey-data.json`. The deployed API requires Neon and the password setting. Never commit connection strings or passwords.
 
 The shared password is for prototyping. Use individual authentication and verified email addresses before collecting real employee or stakeholder data.
+
+## GPS submission locations
+
+The survey form requests a fresh browser GPS fix when submitted. PR and IT can view coordinates, accuracy and the place label in Responses. The optional place or landmark field supplies a name; otherwise the assigned ward is shown as a fallback.
+
+For automatic place-name lookup, configure SURVEY_REVERSE_GEOCODE_URL to a municipality-approved, self-hosted Nominatim-compatible reverse endpoint. The form asks the enumerator for consent before sending coordinates to that service. No external lookup is made without consent. If lookup fails, the entered name or assigned ward is retained. Use HTTPS and follow your geocoder’s usage and attribution requirements. Browser GPS requires HTTPS or localhost and device permission. GPS indicates device position and can be spoofed.
+## Automatic street and landmark lookup
+
+Set the secret GEOAPIFY_API_KEY in the survey project’s Vercel Production environment. Create the key at https://www.geoapify.com/. The server uses Geoapify reverse geocoding and nearby Places search after the enumerator grants lookup permission for the browser session. Coordinates are sent to Geoapify for lookup. Nearby landmarks are searched within 150 metres and are labelled with their distance. Missing or failed results remain unavailable. GPS is retained independently. Review Geoapify plan limits, data attribution and your employee privacy policy before enabling this integration.
