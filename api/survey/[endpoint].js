@@ -1,0 +1,1 @@
+import {surveyHandler} from '../../survey-api.js';export default function handler(req,res){return surveyHandler(req,res)}

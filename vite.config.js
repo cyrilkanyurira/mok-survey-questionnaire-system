@@ -1,8 +1,2 @@
-import {defineConfig} from 'vite';import surveyApi from './survey-api.js';export default defineConfig({plugins:[surveyApi()]});
-// Reload survey service after removing sample accounts.
-
-// Ward allocation validation.
-
-// Active survey quarter.
-
-// Automatic approval sessions.
+import {defineConfig,loadEnv} from 'vite';import surveyApi from './survey-api.js';
+export default defineConfig(({mode})=>{const env=loadEnv(mode,process.cwd(),'');for(const key of ['DATABASE_URL','SURVEY_PASSWORD','SURVEY_DATA_KEY'])if(!process.env[key]&&env[key])process.env[key]=env[key];return {plugins:[surveyApi()]}});
